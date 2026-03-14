@@ -1,0 +1,32 @@
+[
+  {
+    "login": "admin",
+    "password": "$2a$10$rx0h6oxGRUM9u6GQVus38.VApfLn8kTtmKLFRn459eglskTTcONEK",
+    "rol": "Administrador",
+    "estado": "activo"
+  },
+  {
+    "login": "coordinador",
+    "password": "$2a$10$XQKvPw8yVJe5PqH5Q5yNXO5kJ5qG5Q5yNXO5kJ5qG5Q5yNXO5kJ5q",
+    "rol": "Coordinador",
+    "estado": "activo"
+  },
+  {
+    "login": "instructor1",
+    "password": "$2a$10$jYvLgQVTft0jizi7NyrzwOHlnVNcx4MkiysIFg/wuzbzHFScpnRO6",
+    "rol": "Instructor",
+    "estado": "activo"
+  },
+  {
+    "login": "instructor2",
+    "password": "$2a$10$XQKvPw8yVJe5PqH5Q5yNXO5kJ5qG5Q5yNXO5kJ5qG5Q5yNXO5kJ5q",
+    "rol": "Instructor",
+    "estado": "activo"
+  },
+  {
+    "login": "aprendiz1",
+    "password": "$2a$10$XQKvPw8yVJe5PqH5Q5yNXO5kJ5qG5Q5yNXO5kJ5qG5Q5yNXO5kJ5q",
+    "rol": "Aprendiz",
+    "estado": "activo"
+  }
+]

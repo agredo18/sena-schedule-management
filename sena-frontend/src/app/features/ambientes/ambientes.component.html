@@ -1,0 +1,40 @@
+<div class="card shadow mt-4">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Lista de Ambientes (Solo Lectura)</h4>
+  </div>
+  <div class="card-body">
+    
+    <div *ngIf="loading" class="text-center">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+    
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <table class="table table-hover table-striped" *ngIf="!loading && !errorMessage">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Sede</th>
+          <th>Municipio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let amb of ambientes">
+          <td>{{ amb.id_ambiente }}</td>
+          <td>{{ amb.nombre }}</td>
+          <td>Sede #{{ amb.sede }}</td>
+          <td>Mpio #{{ amb.municipio }}</td>
+        </tr>
+        <tr *ngIf="ambientes.length === 0">
+          <td colspan="4" class="text-center text-muted">No se encontraron ambientes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>

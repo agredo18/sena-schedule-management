@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: sena_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: proyecto_formativo_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./proyecto_formativo..sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  backend:
+    build:
+      context: ./sena-backend
+      dockerfile: Dockerfile
+    container_name: sena_backend
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=proyecto_formativo_db
+      - JWT_SECRET=supersecret_sena
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    restart: always
+
+  frontend:
+    build:
+      context: ./sena-frontend
+      dockerfile: Dockerfile
+    container_name: sena_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always

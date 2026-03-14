@@ -1,0 +1,82 @@
+<div class="card shadow mt-4">
+  <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">Gestión de Instructores</h4>
+    <button class="btn btn-primary btn-sm" (click)="openCreateForm()" *ngIf="!showForm">Nuevo Instructor</button>
+  </div>
+  
+  <div class="card-body">
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <!-- Formulario CRUD -->
+    <div *ngIf="showForm" class="mb-4 border p-3 rounded bg-light">
+      <h5>{{ isEditing ? 'Editar Instructor' : 'Crear Instructor' }}</h5>
+      <form (ngSubmit)="saveInstructor()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Nombre</label>
+            <input type="text" class="form-control" [(ngModel)]="currentInstructor.nombre" name="nombre" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label>Apellido</label>
+            <input type="text" class="form-control" [(ngModel)]="currentInstructor.apellido" name="apellido" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label>Identificación</label>
+            <input type="number" class="form-control" [(ngModel)]="currentInstructor.identificacion" name="identificacion" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label>Género</label>
+            <select class="form-select" [(ngModel)]="currentInstructor.genero" name="genero">
+              <option value="masculino">Masculino</option>
+              <option value="femenino">Femenino</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label>Estado</label>
+            <select class="form-select" [(ngModel)]="currentInstructor.estado" name="estado">
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success me-2">Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelForm()">Cancelar</button>
+      </form>
+    </div>
+
+    <!-- Tabla -->
+    <div *ngIf="loading && !showForm" class="text-center">
+      <div class="spinner-border text-dark" role="status"><span class="visually-hidden">Cargando...</span></div>
+    </div>
+
+    <table class="table table-hover table-bordered" *ngIf="!loading && !showForm">
+      <thead class="table-light">
+        <tr>
+          <th>Identificación</th>
+          <th>Nombres</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inst of instructores">
+          <td>{{ inst.identificacion }}</td>
+          <td>{{ inst.nombre }} {{ inst.apellido }}</td>
+          <td>
+            <span class="badge" [ngClass]="{'bg-success': inst.estado==='activo', 'bg-danger': inst.estado==='inactivo'}">
+              {{ inst.estado | uppercase }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-warning me-2" (click)="openEditForm(inst)">Editar</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteInstructor(inst.id_persona)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="instructores.length === 0">
+          <td colspan="4" class="text-center text-muted">No hay instructores registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
